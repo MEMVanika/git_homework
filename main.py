@@ -47,8 +47,61 @@ def main():
                 print("Ваш массив:")
                 print(arr)
         elif choice == "4":
-            # TODO: Тут будет выполнение функций
-            ...
+            if arr is None:
+                print("Массив не создан!")
+                continue
+            while True:
+                print("\nФункции:")
+                print("а. Произведение ниже главной диагонали ")
+                print("б. Строки, где есть элемент 10 ")
+                print("в. Поменять первую и последнюю строки ")
+                print("г. Строка с максимальной суммой ")
+                print("д. Мин среди макс по строкам ")
+                print("е. Назад. В главное меню")
+
+                f_choice = input("Пункт: ").lower()
+                if f_choice == "назад":
+                    break
+                elif f_choice == "а":
+                    prod = 1
+                    has = False
+                    for i in range(rows):
+                        for j in range(cols):
+                            if i > j:
+                                prod *= arr[i][j]
+                                has = True
+                    print(f"Произведение ниже диагонали: {prod}" if has else "Нет элементов ниже диагонали")
+                elif f_choice == "б":
+                    lines = []
+                    for i in range(rows):
+                        if 10 in arr[i]:
+                            lines.append(i + 1)
+                    print(f"Номера строк с числом 10: {lines}")
+                elif f_choice == "в":
+                    if rows < 2:
+                        print("Мало строк!")
+                    else:
+                        arr[[0, -1]] = arr[[-1, 0]]
+                        print("Строки изменены!")
+                elif f_choice == "г":
+                    sums = []
+                    for i in range(rows):
+                        sums.append(sum(arr[i]))
+                    max_val = max(sums)
+                    max_idx = sums.index(max_val)
+                    print(f"Строка с макс суммой: {max_idx + 1} (Сумма: {max_val})")
+                elif f_choice == "д":
+                    row_maxes = []
+                    for i in range(rows):
+                        row_maxes.append(max(arr[i]))
+                    min_of_max = min(row_maxes)
+                    print(f"Минимум среди максимумов: {min_of_max}")
+                    for i in range(rows):
+                        for j in range(cols):
+                            if arr[i][j] == min_of_max:
+                                print(f"Найдено в строке {i + 1}, столбце {j + 1}")
+                elif f_choice == 'е':
+                    break
         elif choice == "5":
             print("Выход из программы...")
             break
