@@ -2,6 +2,10 @@ import numpy as np
 import random
 
 def main():
+    rows = 0
+    cols = 0
+    arr = None
+
     while True:
         print("\n--- МЕНЮ ---")
         print("1. Ввод размера массива")
@@ -13,14 +17,18 @@ def main():
         choice = input("Выберите пункт: ")
 
         if choice == "1":
-            # TODO: Тут будет ввод размера
-            ...
+            rows = int(input("Введите число строк: "))
+            cols = int(input("Введите число столбцов: "))
+            print(f"Размер: {rows}x{cols}")
         elif choice == "2":
-            # TODO: Тут будет создание
+            # TODO: Тут будет создание массива
             ...
         elif choice == "3":
-            # TODO: Тут будет просмотр
-            ...
+            if arr is None:
+                print("Массив еще не создан!")
+            else:
+                print("Ваш массив:")
+                print(arr)
         elif choice == "4":
             # TODO: Тут будет выполнение функций
             ...
