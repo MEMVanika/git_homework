@@ -1,107 +1,147 @@
 import numpy as np
 import random
 
+
+def input_size():
+    rows = int(input("Введите число строк: "))
+    cols = int(input("Введите число столбцов: "))
+    if rows <= 0 or cols <= 0:
+        print("Размеры должны быть больше нуля!")
+        return 0, 0
+    print(f"Размер сохранен: {rows}x{cols}")
+    return rows, cols
+
+
+def create_matrix(rows, cols):
+    if rows == 0 or cols == 0:
+        print("Сначала задайте размер массива в пункте 1!")
+        return None
+
+    print("\nСпособы создания:")
+    print("1 - Вручную")
+    print("2 - Автоматически (от 0 до 100)")
+    print("3 - Назад")
+    var = input("Выберите вариант: ")
+
+    if var == "1":
+        list_2d = []
+        for i in range(rows):
+            row_list = []
+            for j in range(cols):
+                val = int(input(f"Введите элемент [{i}][{j}]: "))
+                row_list.append(val)
+            list_2d.append(row_list)
+        print("Массив успешно создан вручную.")
+        return np.array(list_2d)
+
+    elif var == "2":
+        print("Массив создан автоматически.")
+        return np.random.randint(0, 101, size=(rows, cols))
+
+    elif var == "3":
+        return None
+    else:
+        print("Неверный выбор!")
+        return None
+
+
+def view_matrix(arr):
+    print("Ваш массив:")
+    print(arr)
+
+def prod_below_diag(arr):
+    rows, cols = arr.shape
+    prod = 1
+    has = False
+    for i in range(rows):
+        for j in range(cols):
+            if i > j:
+                prod *= arr[i][j]
+                has = True
+    print(f"Произведение ниже диагонали: {prod}" if has else "Нет элементов ниже диагонали")
+
+def rows_with_10(arr):
+    rows = arr.shape[0]
+    lines = []
+    for i in range(rows):
+        if 10 in arr[i]:
+            lines.append(i + 1)
+    if len(lines) > 0:
+        print(f"Номера строк, где есть число 10: {lines}")
+    else:
+        print("Числа 10 нет ни в одной строке.")
+
+def swap_first_last(arr):
+    rows = arr.shape[0]
+    if rows < 2:
+        print("Невозможно поменять строки (меньше 2 строк).")
+    else:
+        arr[[0, -1]] = arr[[-1, 0]]
+        print("Первая и последняя строки успешно поменяны местами!")
+        print(arr)
+
+def max_sum_row(arr):
+    rows = arr.shape[0]
+    sums = []
+    for i in range(rows):
+        sums.append(sum(arr[i]))
+    max_val = max(sums)
+    max_idx = sums.index(max_val)
+    print(f"Строка с наибольшей суммой: №{max_idx + 1} (Сумма: {max_val})")
+
+def min_of_max(arr):
+    rows, cols = arr.shape
+    row_maxes = []
+    for i in range(rows):
+        row_maxes.append(max(arr[i]))
+    min_of_max = min(row_maxes)
+    print(f"Минимальный среди максимальных элементов строк: {min_of_max}")
+    for i in range(rows):
+        for j in range(cols):
+            if arr[i][j] == min_of_max:
+                print(f"Найдено на позиции: строка {i + 1}, столбец {j + 1}")
+
+
+func=[prod_below_diag,rows_with_10,swap_first_last,max_sum_row,min_of_max]
+def function_menu(arr):
+    while True:
+        print("\nФункции:")
+        print("1. Произведение ниже главной диагонали ")
+        print("2. Строки, где есть элемент 10 ")
+        print("3. Поменять первую и последнюю строки ")
+        print("4. Строка с максимальной суммой ")
+        print("5. Мин среди макс по строкам ")
+        print("6. Назад. В главное меню")
+        f_choice = int(input("Пункт: "))
+        if f_choice == 6:
+            break
+        else:
+            func[f_choice-6](arr)
+
 def main():
     rows = 0
     cols = 0
-    arr = None
 
     while True:
-        print("\n--- МЕНЮ ---")
+        print("\n--- ГЛАВНОЕ МЕНЮ ---")
         print("1. Ввод размера массива")
         print("2. Создание массива")
         print("3. Просмотр созданного массива")
         print("4. Выполнение функций")
         print("5. Выход")
 
-        choice = input("Выберите пункт: ")
+        choice = input("Выберите пункт: ").strip()
 
         if choice == "1":
-            rows = int(input("Введите число строк: "))
-            cols = int(input("Введите число столбцов: "))
-            print(f"Размер: {rows}x{cols}")
+            rows, cols = input_size()
         elif choice == "2":
-            if rows == 0 or cols == 0:
-                print("Сначала введите размер в пункте 1!")
-                continue
-            print("Варианты: 1 - вручную, 2 - автоматически, 3 - назад")
-            var = input("Выберите вариант: ")
-            if var == "1":
-                # Ручной ввод
-                list_2d = []
-                for i in range(rows):
-                    row_list = []
-                    for j in range(cols):
-                        val = int(input(f"Введите элемент [{i}][{j}]: "))
-                        row_list.append(val)
-                    list_2d.append(row_list)
-                arr = np.array(list_2d)
-            elif var == "2":
-                # Автоматический ввод от 0 до 100
-                arr = np.random.randint(0, 101, size=(rows, cols))
-                print("Массив создан автоматически.")
+            new_arr = create_matrix(rows, cols)
+            if new_arr is not None:
+                arr = new_arr
         elif choice == "3":
-            if arr is None:
-                print("Массив еще не создан!")
-            else:
-                print("Ваш массив:")
-                print(arr)
+            view_matrix(arr)
         elif choice == "4":
-            if arr is None:
-                print("Массив не создан!")
-                continue
-            while True:
-                print("\nФункции:")
-                print("а. Произведение ниже главной диагонали ")
-                print("б. Строки, где есть элемент 10 ")
-                print("в. Поменять первую и последнюю строки ")
-                print("г. Строка с максимальной суммой ")
-                print("д. Мин среди макс по строкам ")
-                print("е. Назад. В главное меню")
-
-                f_choice = input("Пункт: ").lower()
-                if f_choice == "назад":
-                    break
-                elif f_choice == "а":
-                    prod = 1
-                    has = False
-                    for i in range(rows):
-                        for j in range(cols):
-                            if i > j:
-                                prod *= arr[i][j]
-                                has = True
-                    print(f"Произведение ниже диагонали: {prod}" if has else "Нет элементов ниже диагонали")
-                elif f_choice == "б":
-                    lines = []
-                    for i in range(rows):
-                        if 10 in arr[i]:
-                            lines.append(i + 1)
-                    print(f"Номера строк с числом 10: {lines}")
-                elif f_choice == "в":
-                    if rows < 2:
-                        print("Мало строк!")
-                    else:
-                        arr[[0, -1]] = arr[[-1, 0]]
-                        print("Строки изменены!")
-                elif f_choice == "г":
-                    sums = []
-                    for i in range(rows):
-                        sums.append(sum(arr[i]))
-                    max_val = max(sums)
-                    max_idx = sums.index(max_val)
-                    print(f"Строка с макс суммой: {max_idx + 1} (Сумма: {max_val})")
-                elif f_choice == "д":
-                    row_maxes = []
-                    for i in range(rows):
-                        row_maxes.append(max(arr[i]))
-                    min_of_max = min(row_maxes)
-                    print(f"Минимум среди максимумов: {min_of_max}")
-                    for i in range(rows):
-                        for j in range(cols):
-                            if arr[i][j] == min_of_max:
-                                print(f"Найдено в строке {i + 1}, столбце {j + 1}")
-                elif f_choice == 'е':
-                    break
+            function_menu(arr)
         elif choice == "5":
             print("Выход из программы...")
             break
