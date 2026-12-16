@@ -42,3 +42,7 @@ flake8 --config=flake8.ini
 .venv\Scripts\activate
 flake8 --config=flake8.ini
 ```
+
+### Contributors:
+@MEMVanika
+@ghostfaccee
